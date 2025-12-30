@@ -1,0 +1,52 @@
+Design a **hyper-modern, beautiful, and highly interactive website** for a **physical trainer based in Phoenix, AZ**.
+
+**Brand & Audience**
+- Target audience: adults in Phoenix seeking personal training, fitness coaching, and wellness guidance.
+- Brand personality: energetic, uplifting, professional, trustworthy, modern.
+- Color palette: warm desert inspiration (sunset orange, deep red, sandy neutrals) paired with sleek dark/metallic accents.
+- Include a clean, modern logo concept or placeholder.
+
+**Use of Imagery**
+- For now, use **high-quality, relevant stock imagery** (e.g., workouts, trainers, fitness equipment, desert/sunrise Phoenix scenes).
+- Images should feel authentic, dynamic, and on-brand.
+- Provide suggestions for stock photo themes/keywords to use (e.g., “Phoenix fitness training”, “strength training outdoor”, “personal trainer motivating client”).
+
+**Design Style**
+- Ultra-modern, minimalist yet bold layout.
+- **Interactive glows and highlights** on hover and scroll (buttons, section titles, icons).
+- Subtle motion effects: parallax, fade-ins, micro-animations.
+- Responsive for mobile, tablet, and desktop.
+- Smooth transitions and dynamic UI interactions.
+
+**Core Pages / Sections**
+1. **Homepage**
+   - Hero section with bold tagline and stock background image or video placeholder.
+   - Interactive call-to-action button with glow and highlight effects.
+2. **About**
+   - Trainer bio, credentials, certifications.
+   - Animated skill icons or interactive timeline.
+3. **Services**
+   - Personal training, nutrition guidance, online coaching.
+   - Hover-activated highlights and animated cards.
+4. **Testimonials**
+   - Slider with client stories and photos.
+   - Soft glow/highlight when slide is active.
+5. **Schedule / Booking**
+   - Integrated booking interface or calendar link.
+   - Clear glowing buttons with hover effects.
+6. **Contact**
+   - Simple form with floating labels and interactive submit animation.
+   - Stock graphic or illustration for background.
+
+**Interactions & Effects**
+- Buttons: glowing borders & color transitions on hover.
+- Section headers: animated highlights triggered on scroll.
+- Icons: subtle neon outline glows responsive to pointer movement.
+- Smooth scroll and scroll-triggered animations throughout.
+
+**Deliverables**
+Provide:
+- High-fidelity mockups (light & dark mode).
+- Style guide with color codes, fonts, glow effect specs, and interaction guidelines.
+- Suggested CSS/JS snippets for interactive glow effects.
+- Stock image recommendations and placement guidance.
