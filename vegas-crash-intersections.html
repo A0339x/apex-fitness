@@ -216,6 +216,7 @@
         .pop-rank {
             margin-top: .45rem; font-size: .78rem; color: var(--warn); font-weight: 600;
         }
+        .pop-approx { margin-top: .35rem; font-size: .7rem; color: var(--text-dim); font-style: italic; }
         .pop-link {
             display:inline-block; margin-top:.6rem; font-size:.75rem; font-weight:600;
             color: var(--accent); text-decoration: none; border-bottom:1px solid transparent;
@@ -308,115 +309,120 @@
                 <div class="row"><span class="num" style="background:#ffc23d">4</span></div>
                 <div class="row"><span class="num" style="background:#ffe14d">5</span> Lower of top 5</div>
             </div>
-            <div class="disclaimer">Marker positions are approximate, placed at the named cross&#8209;streets for orientation. Drive carefully near all of these.</div>
+            <div class="disclaimer">Pins sit at the named cross&#8209;streets, calibrated to the valley street grid (most within ~150&nbsp;m). A few italicized &ldquo;approximate&rdquo; pins are best estimates &mdash; verify via each pin&rsquo;s map link. Drive carefully near all of these.</div>
         </div>
     </div>
 
     <script>
     /* ----------------------------------------------------------------
        Top crash intersections by LVMPD Area Command (May 2026 report).
-       Coordinates are approximate, set at the named cross-streets so
-       drivers can see roughly where each hot-spot is in the valley.
+       Coordinates are placed at the named cross-streets. They were
+       calibrated against verified reference points (Tropicana 36.1004,
+       Sahara 36.1444, Bonanza/Eastern 36.1737/-115.1164, Maryland/
+       Sahara -115.1371, Ann Rd 36.262) and the valley's regular street
+       grid, so grid-arterial intersections land within ~150 m. A few
+       outliers (diagonal Las Vegas Blvd., short streets) are best
+       estimates and flagged with `approx: true`.
     ---------------------------------------------------------------- */
     const COMMANDS = [
         {
             name: "Enterprise", color: "#e6194b",
             spots: [
-                ["Durango & Warm Springs", 36.0518, -115.2845],
-                ["Decatur & Frias", 36.0425, -115.2078],
-                ["Maryland Pkwy. & Silverado Ranch", 36.0182, -115.1372],
-                ["Blue Diamond & Decatur", 36.0410, -115.2078],
-                ["Las Vegas Blvd. & Warm Springs", 36.0520, -115.1722],
+                ["Durango & Warm Springs", 36.0494, -115.2843],
+                ["Decatur & Frias", 36.0440, -115.2078, true],
+                ["Maryland Pkwy. & Silverado Ranch", 36.0182, -115.1371],
+                ["Blue Diamond & Decatur", 36.0407, -115.2078],
+                ["Las Vegas Blvd. & Warm Springs", 36.0494, -115.1727],
             ]
         },
         {
             name: "Summerlin", color: "#3cb44b",
             spots: [
-                ["Sahara & Town Center", 36.1440, -115.3082],
-                ["Buffalo & Washington", 36.1820, -115.2620],
-                ["Ft. Apache & Russell", 36.0905, -115.2985],
-                ["Ft. Apache & Sahara", 36.1440, -115.2985],
-                ["Alta & Rainbow", 36.1712, -115.2432],
+                ["Sahara & Town Center", 36.1444, -115.3080],
+                ["Buffalo & Washington", 36.1822, -115.2615],
+                ["Ft. Apache & Russell", 36.0858, -115.3000],
+                ["Ft. Apache & Sahara", 36.1444, -115.3000],
+                ["Alta & Rainbow", 36.1690, -115.2432],
             ]
         },
         {
             name: "Northwest", color: "#4363d8",
             spots: [
-                ["Ann & Centennial Center", 36.2752, -115.2462],
-                ["Durango & Gowan", 36.2212, -115.2848],
-                ["Farm & Rainbow", 36.2952, -115.2432],
-                ["Lake Mead Blvd. & Tenaya Way", 36.1962, -115.2548],
-                ["Grand Teton & Skye Village", 36.3022, -115.2702],
+                ["Ann & Centennial Center", 36.2616, -115.2455],
+                ["Durango & Gowan", 36.2160, -115.2843],
+                ["Farm & Rainbow", 36.2950, -115.2432],
+                ["Lake Mead Blvd. & Tenaya Way", 36.1959, -115.2545],
+                ["Grand Teton & Skye Village", 36.3018, -115.2700, true],
             ]
         },
         {
             name: "South Central", color: "#f58231",
             spots: [
-                ["Flamingo & Maryland Pkwy.", 36.1152, -115.1372],
-                ["Tropicana & University Center", 36.1002, -115.1422],
-                ["Tropicana & Pecos", 36.1002, -115.0992],
-                ["Tropicana & Eastern", 36.1002, -115.1192],
-                ["Tropicana & Paradise", 36.1002, -115.1552],
+                ["Flamingo & Maryland Pkwy.", 36.1148, -115.1371],
+                ["Tropicana & University Center", 36.1004, -115.1413],
+                ["Tropicana & Pecos", 36.1004, -115.0986],
+                ["Tropicana & Eastern", 36.1004, -115.1164],
+                ["Tropicana & Paradise", 36.1004, -115.1542],
             ]
         },
         {
             name: "Northeast", color: "#911eb4",
             spots: [
-                ["Nellis & Charleston", 36.1592, -115.0622],
-                ["Nellis & Stewart", 36.1752, -115.0622],
-                ["Nellis & Las Vegas Blvd.", 36.2072, -115.0572],
-                ["Hollywood Blvd. & Lake Mead Blvd.", 36.1972, -115.0332],
-                ["Nellis & Lake Mead Blvd.", 36.1982, -115.0622],
+                ["Nellis & Charleston", 36.1591, -115.0615],
+                ["Nellis & Stewart", 36.1715, -115.0615],
+                ["Nellis & Las Vegas Blvd.", 36.2110, -115.0560, true],
+                ["Hollywood Blvd. & Lake Mead Blvd.", 36.1959, -115.0330],
+                ["Nellis & Lake Mead Blvd.", 36.1959, -115.0615],
             ]
         },
         {
             name: "Southeast", color: "#42d4f4",
             spots: [
-                ["Nellis & Vegas Valley", 36.1352, -115.0622],
-                ["Nellis & Sahara", 36.1440, -115.0622],
-                ["Charleston & Lamb", 36.1592, -115.0702],
-                ["Tropicana & Sandhill", 36.1002, -115.0822],
-                ["Tropicana & Pecos", 36.1002, -115.0992],
+                ["Nellis & Vegas Valley", 36.1368, -115.0615],
+                ["Nellis & Sahara", 36.1444, -115.0615],
+                ["Charleston & Lamb", 36.1591, -115.0700],
+                ["Tropicana & Sandhill", 36.1004, -115.0808],
+                ["Tropicana & Pecos", 36.1004, -115.0986],
             ]
         },
         {
             name: "Spring Valley", color: "#f032e6",
             spots: [
-                ["Decatur & Flamingo", 36.1152, -115.2078],
-                ["Decatur & Twain", 36.1222, -115.2078],
-                ["Desert Inn & Rainbow", 36.1302, -115.2432],
-                ["Decatur & Spring Mountain", 36.1262, -115.2078],
-                ["Decatur & Tropicana", 36.1002, -115.2078],
+                ["Decatur & Flamingo", 36.1148, -115.2078],
+                ["Decatur & Twain", 36.1216, -115.2078],
+                ["Desert Inn & Rainbow", 36.1300, -115.2432],
+                ["Decatur & Spring Mountain", 36.1259, -115.2078],
+                ["Decatur & Tropicana", 36.1004, -115.2078],
             ]
         },
         {
             name: "Convention Center", color: "#469990",
             spots: [
-                ["Koval & Sands", 36.1222, -115.1622],
-                ["Flamingo & Lino", 36.1162, -115.1712],
-                ["Koval & Tropicana", 36.1002, -115.1622],
-                ["Harmon & Las Vegas Blvd.", 36.1092, -115.1732],
-                ["Harmon & Paradise", 36.1092, -115.1552],
+                ["Koval & Sands", 36.1209, -115.1620],
+                ["Flamingo & Lino", 36.1148, -115.1690, true],
+                ["Koval & Tropicana", 36.1004, -115.1620],
+                ["Harmon & Las Vegas Blvd.", 36.1095, -115.1729],
+                ["Harmon & Paradise", 36.1095, -115.1542],
             ]
         },
         {
             name: "Bolden", color: "#9a6324",
             spots: [
-                ["Jones & Oakey", 36.1512, -115.2222],
-                ["Sahara & Rancho", 36.1440, -115.1822],
-                ["Sahara & Jones", 36.1440, -115.2222],
-                ["F Street & Monroe", 36.1842, -115.1472],
-                ["Martin L. King & Symphony Park", 36.1692, -115.1552],
+                ["Jones & Oakey", 36.1518, -115.2222],
+                ["Sahara & Rancho", 36.1444, -115.1898],
+                ["Sahara & Jones", 36.1444, -115.2222],
+                ["F Street & Monroe", 36.1840, -115.1488, true],
+                ["Martin L. King & Symphony Park", 36.1668, -115.1588, true],
             ]
         },
         {
             name: "Downtown", color: "#808000",
             spots: [
-                ["Bonanza & Eastern", 36.1772, -115.1192],
-                ["Las Vegas Blvd. & Washington", 36.1822, -115.1422],
-                ["Las Vegas Blvd. & Bonanza", 36.1772, -115.1462],
-                ["Maryland Pkwy. & Sahara", 36.1440, -115.1372],
-                ["Pecos & Stewart", 36.1752, -115.0992],
+                ["Bonanza & Eastern", 36.1737, -115.1164],
+                ["Las Vegas Blvd. & Washington", 36.1822, -115.1419],
+                ["Las Vegas Blvd. & Bonanza", 36.1737, -115.1456],
+                ["Maryland Pkwy. & Sahara", 36.1444, -115.1371],
+                ["Pecos & Stewart", 36.1715, -115.0986],
             ]
         },
     ];
@@ -451,13 +457,14 @@
         cmd.markers = [];
 
         cmd.spots.forEach((s, i) => {
-            const [name, lat, lng] = s;
+            const [name, lat, lng, approx] = s;
             const rank = i + 1;
             const m = L.marker([lat, lng], { icon: pinIcon(rank, RANK_COLORS[i]) });
             m.bindPopup(
                 `<div class="pop-cmd"><span class="dot" style="background:${cmd.color}"></span>${cmd.name} Area Command</div>` +
                 `<div class="pop-title">${name}</div>` +
                 `<div class="pop-rank">&#9650; Rank #${rank} for crashes in this command</div>` +
+                (approx ? `<div class="pop-approx">Pin is approximate &mdash; confirm via the link below.</div>` : ``) +
                 `<a class="pop-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name.replace(/&/g,'and') + ', Las Vegas, NV')}">Open in Google Maps &rarr;</a>`
             );
             m.addTo(cmd.layer);
